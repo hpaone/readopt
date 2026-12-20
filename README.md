@@ -1,26 +1,26 @@
 
 # Readopt
 
-```shell 
-	# Define the header of the help message
-	local usage='tac [OPTION] [FILES]\n'
-    usage+="Print files or stdin in reverse to stdout. '-' means stdin \\n"
-    
-	# Describe the arguments in the format [NAME]='TYPE DOCSTRING'
-	local -A o=(
-	[b]='f Attach separator before the record'
-	[r]='f Treat argument to -s as a regex'
-	[s]="v Value to use as separator"
-    )
-    
-	# Parse the options
-	readopt o "$usage" "$@"
-	
-	# Remove any non-option argument from the command-line
-	set -- $(IFS=, ; echo ${o[--]})
-	
-	# See the parsed arguments
-	declare -p o
+```shell
+# Define the header of the help message
+local usage='tac [OPTION] [FILES]\n'
+usage+="Print files or stdin in reverse to stdout. '-' means stdin \\n"
+
+# Describe the arguments in the format [NAME]='TYPE DOCSTRING'
+local -A o=(
+[b]='f Attach separator before the record'
+[r]='f Treat argument to -s as a regex'
+[s]="v Value to use as separator"
+)
+
+# Parse the options
+readopt o "$usage" "$@"
+
+# Remove any non-option argument from the command-line
+set -- $(IFS=, ; echo ${o[--]})
+
+# See the parsed arguments
+declare -p o
 ```
 
 `Readopt` is a declarative option parser written in pure bash. It's
